@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMinhasCompras.Views.ListaProduto"
+    Title="Minhas Compras"
+    BackgroundColor="#F5F7FA">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+      
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="20,25,20,10"
+            Spacing="4">
+
+            <Image
+                Source="compras.png"      
+                HeightRequest="300"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Seus produtos em um só lugar"
+                FontSize="14"
+                TextColor="#02313B" />
+
+        </VerticalStackLayout>
+
+        
+        <Border
+            Grid.Row="1"
+            Margin="20,10,20,15"
+            Padding="5"
+            BackgroundColor="#D3DCDE"
+            Stroke="#8A93A8"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 15">
+
+            <SearchBar
+                x:Name="searchBar"
+                Placeholder="Pesquisar produto..."
+                PlaceholderColor="#A0AEC0"
+                TextColor="#02313B"
+                BackgroundColor="Transparent"
+                FontSize="16"
+                TextChanged="OnSearchTextChanged" />
+
+        </Border>
+
+
+        <CollectionView
+    Grid.Row="2"
+    x:Name="collectionView"
+    ItemsSource="{Binding Produtos}"
+    SelectionMode="Single"
+    SelectionChanged="OnProdutoSelecionado"
+    Margin="20,0">
+
+            <CollectionView.EmptyView>
+
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Spacing="8">
+
+                    <Label
+                        Text="Produtos"
+                        FontSize="45"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="Nenhum produto encontrado"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#4A5568"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="Cadastre um produto para começar"
+                        FontSize="14"
+                        TextColor="#A0AEC0"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border
+                        Margin="0,0,0,12"
+                        Padding="15"
+                        BackgroundColor="White"
+                        Stroke="#E2E8F0"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 15">
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            RowDefinitions="Auto,Auto"
+                            RowSpacing="5">
+
+                           
+                            <Label
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Text="{Binding Descricao}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#173B57" />
+
+                            
+                            <Label
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}"
+                                FontSize="14"
+                                TextColor="#718096" />
+
+                            
+                            <Label
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Grid.Column="1"
+                                Text="{Binding Preco, StringFormat='R$ {0:F2}'}"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#416E3F"
+                                VerticalOptions="Center"
+                                Margin="15,0,0,0" />
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage> 
+    
+    

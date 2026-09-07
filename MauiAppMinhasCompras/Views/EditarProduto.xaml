@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMinhasCompras.Views.EditarProduto"
+    Title="Editar Produto"
+    BackgroundColor="#F5F7FA">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15">
+
+            <Image
+                Source="compras.png"
+                HeightRequest="180"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="EDITAR PRODUTO"
+                FontSize="28"
+                FontAttributes="Bold"
+                BackgroundColor="#BFD0D6"
+                TextColor="#02313B"
+                HorizontalOptions="Center"
+                Padding="10" />
+
+            <Label
+                Text="Altere os dados do produto"
+                FontSize="18"
+                FontAttributes="Italic"
+                TextColor="#02313B"
+                HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="Descrição"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    TextColor="#02313B" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="5">
+
+                    <Entry
+                        x:Name="txt_descricao"
+                        Placeholder="Descrição"
+                        TextColor="#02313B" />
+
+                </Border>
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="Quantidade"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    TextColor="#02313B" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="5">
+
+                    <Entry
+                        x:Name="txt_quantidade"
+                        Placeholder="Quantidade"
+                        Keyboard="Numeric"
+                        TextColor="#02313B" />
+
+                </Border>
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="Preço"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    TextColor="#02313B" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E2E8F0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="5">
+
+                    <Entry
+                        x:Name="txt_preco"
+                        Placeholder="Preço"
+                        Keyboard="Numeric"
+                        TextColor="#02313B" />
+
+                </Border>
+
+            </VerticalStackLayout>
+
+            <Button
+                Text="SALVAR ALTERAÇÕES"
+                Clicked="BtnSalvar_Clicked"
+                BackgroundColor="#02313B"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                HeightRequest="55"
+                CornerRadius="12"
+                Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
